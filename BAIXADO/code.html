@@ -1,0 +1,439 @@
+<!DOCTYPE html><html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>João Emílio | Inteligência Operacional</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=DM+Serif+Display:ital@0;1&amp;family=Syne:wght@400;500;700;800&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;family=Epilogue:wght@400;700;900&amp;family=Manrope:wght@400;500;700&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: 'class',
+          theme: {
+            extend: {
+              colors: {
+                'inverse-primary': '#4f6600',
+                'surface-dim': '#131313',
+                'error': '#ffb4ab',
+                'surface': '#131313',
+                'outline-variant': '#434933',
+                'on-secondary-fixed-variant': '#464747',
+                'primary-fixed-dim': '#a8d700',
+                'secondary-container': '#464747',
+                'outline': '#8e9479',
+                'on-tertiary-fixed-variant': '#474646',
+                'on-primary': '#273500',
+                'secondary-fixed-dim': '#c7c6c6',
+                'on-primary-container': '#546d00',
+                'on-secondary': '#303031',
+                'error-container': '#93000a',
+                'on-error-container': '#ffdad6',
+                'on-secondary-container': '#b5b5b5',
+                'background': '#080808',
+                'on-surface': '#f5f5f3',
+                'tertiary': '#ffffff',
+                'on-tertiary-fixed': '#1c1b1b',
+                'surface-container-lowest': '#0e0e0e',
+                'surface-container-low': '#1c1b1b',
+                'surface-container-high': '#2a2a2a',
+                'primary-container': '#c0f500',
+                'tertiary-fixed-dim': '#c8c6c5',
+                'on-surface-variant': '#888888',
+                'on-primary-fixed-variant': '#3b4d00',
+                'inverse-on-surface': '#313030',
+                'tertiary-container': '#e5e2e1',
+                'surface-variant': '#353534',
+                'secondary': '#c7c6c6',
+                'primary-fixed': '#c0f500',
+                'inverse-surface': '#e5e2e1',
+                'primary': '#c8ff00',
+                'surface-container': '#201f1f',
+                'surface-tint': '#a8d700',
+                'on-error': '#690005',
+                'tertiary-fixed': '#e5e2e1',
+                'on-tertiary-container': '#656464',
+                'secondary-fixed': '#e3e2e2',
+                'surface-container-highest': '#353534',
+                'surface-bright': '#3a3939',
+                'on-background': '#e5e2e1',
+                'on-tertiary': '#313030',
+                'on-secondary-fixed': '#1b1c1c',
+                'on-primary-fixed': '#161f00'
+              },
+              fontFamily: {
+                'headline': ['Epilogue'],
+                'body': ['Syne'],
+                'label': ['Space Mono'],
+                'display': ['Bebas Neue'],
+                'editorial': ['DM Serif Display']
+              },
+              borderRadius: {'DEFAULT': '0px', 'lg': '0px', 'xl': '0px', 'full': '9999px'},
+            },
+          },
+        }
+    </script>
+<style>body {
+    background-color: #080808;
+    cursor: none;
+    overflow-x: hidden
+    }
+.noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuC_r-CNig9c4HSyMzm9WIlncn5qTqJaO9QDU45Gi-RPw8ioWuf5Ff4YhUr4N851FhVxy1Vs_-ufxUEalnfDj1YnT2ci8RlhB9m5R_NpbjdTqqnyLI_BTxQL_oQbmX81FtcNKcGyS66PwIiKG-ui_0Ic8jOOcCpNJfs6NuIrT59b9ELf4OowHFBjnHy5AC5sQmiesgl86qHAQMelF90xQ_bHgvy0tzfcuJgTq0-CyBtPFHHTDJL89YS-oI01HxyCFcHTqd5SscAG4Ko);
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: overlay
+    }
+.custom-cursor {
+    width: 8px;
+    height: 8px;
+    background: #c8ff00;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 10000;
+    transition: transform 0.1s ease
+    }
+.custom-cursor-ring {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #c8ff00;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 10000;
+    transition: transform 0.2s ease-out;
+    margin-top: -16px;
+    margin-left: -16px
+    }
+.marquee {
+    white-space: nowrap;
+    overflow: hidden;
+    display: flex
+    }
+.marquee-content {
+    display: flex;
+    animation: marquee 30s linear infinite
+    }
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+        } 100% {
+        transform: translateX(-50%);
+        }
+    }
+.architectural-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2rem
+    }
+.image-editorial-filter {
+    filter: grayscale(0.2) contrast(1.1)
+    }
+::-webkit-scrollbar {
+    width: 6px
+    }
+::-webkit-scrollbar-track {
+    background: #080808
+    }
+::-webkit-scrollbar-thumb {
+    background: #2a2a2a
+    }</style>
+</head>
+<body class="text-on-surface font-body selection:bg-primary selection:text-background">
+<div class="noise-overlay"></div>
+<div class="custom-cursor hidden md:block" id="cursor" style="transform: translate3d(1275px, 1975px, 0px);"></div>
+<div class="custom-cursor-ring hidden md:block" id="cursor-ring" style="transform: translate3d(1275px, 1975px, 0px); border-color: rgb(200, 255, 0); width: 40px; height: 40px; margin-top: -16px; margin-left: -16px;"></div>
+<!-- Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-[#080808]/80 backdrop-blur-xl flex justify-between items-center px-6 py-4 max-w-full">
+<div class="text-2xl font-black text-[#f5f5f3] tracking-tighter font-display uppercase" style="">JE.</div>
+<div class="hidden md:flex gap-10 items-center">
+<a class="text-[#888888] font-label uppercase text-xs hover:text-[#f5f5f3] transition-colors duration-300" href="#ddrc" style="">DDRC</a>
+<a class="text-[#888888] font-label uppercase text-xs hover:text-[#f5f5f3] transition-colors duration-300" href="#methodology" style="">Methodology</a>
+<a class="text-[#888888] font-label uppercase text-xs hover:text-[#f5f5f3] transition-colors duration-300" href="#about" style="">About</a>
+<a class="text-[#888888] font-label uppercase text-xs hover:text-[#f5f5f3] transition-colors duration-300" href="#case-studies" style="">Case Studies</a>
+<button class="bg-primary text-background px-6 py-2 font-label font-bold uppercase tracking-tight text-sm scale-95 active:duration-150 transition-transform" style="">Get Access</button>
+</div>
+<div class="md:hidden">
+<span class="material-symbols-outlined text-primary" style="">menu</span>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative min-h-screen flex items-center pt-24 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Portrait" class="w-full h-full object-cover object-center image-editorial-filter opacity-40 mix-blend-luminosity" data-alt="dramatic low-key portrait of a professional man in a dark suit against a shadowy background, editorial style, high contrast, moody lighting" src="https://ik.imagekit.io/otje6jd5l/Design%20sem%20nome%20-%202026-03-27T174249.714.png" style="">
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent"></div>
+</div>
+<div class="container mx-auto px-6 relative z-10">
+<div class="max-w-4xl">
+<span class="font-label text-primary uppercase tracking-[0.3em] text-xs mb-6 block" style="">Inteligência Operacional</span>
+<h1 class="font-display text-7xl md:text-[11rem] leading-[0.85] text-on-surface uppercase mb-8 tracking-tighter" style="">DONO DE agência para de apagar <span class="text-primary italic font-editorial lowercase tracking-normal" style="">incêndios.</span>
+</h1>
+<p class="text-xl md:text-2xl text-on-surface-variant font-body max-w-2xl mb-12 leading-relaxed" style="">
+                    Transformamos caos operacional em previsibilidade. Estruturação completa de processos para agências que buscam escala sem perder a sanidade.
+                </p>
+<div class="flex flex-col md:flex-row gap-6">
+<button class="bg-primary text-background px-10 py-5 font-label font-bold uppercase tracking-tight text-lg hover:bg-on-surface transition-colors" style="">
+                        Quero estruturar minha operação
+                    </button>
+<button class="border border-surface-container-high text-on-surface px-10 py-5 font-label font-bold uppercase tracking-tight text-lg hover:bg-on-surface hover:text-background transition-colors" style="">
+                        Ver metodologia
+                    </button>
+</div>
+</div>
+</div>
+</header>
+<!-- Infinite Marquee -->
+<div class="bg-surface-container-low border-y border-surface-container-high py-6 marquee overflow-hidden">
+<div class="marquee-content gap-12 flex items-center">
+<span class="font-display text-4xl text-on-surface uppercase opacity-80" style="">Desenvolver</span>
+<span class="text-primary material-symbols-outlined" style="">circle</span>
+<span class="font-display text-4xl text-on-surface uppercase opacity-80" style="">Direcionar</span>
+<span class="text-primary material-symbols-outlined" style="">circle</span>
+<span class="font-display text-4xl text-on-surface uppercase opacity-80" style="">Resultado</span>
+<span class="text-primary material-symbols-outlined" style="">circle</span>
+<span class="font-display text-4xl text-on-surface uppercase opacity-80" style="">Certo</span>
+<span class="text-primary material-symbols-outlined" style="">circle</span>
+<span class="font-display text-4xl text-primary uppercase" style="">Método DDRC</span>
+<span class="text-primary material-symbols-outlined" style="">circle</span>
+<span class="font-display text-4xl text-on-surface uppercase opacity-80" style="">Redução de Churn</span>
+<span class="text-primary material-symbols-outlined" style="">circle</span>
+<span class="font-display text-4xl text-on-surface uppercase opacity-80" style="">Previsibilidade</span>
+<span class="text-primary material-symbols-outlined" style="">circle</span>
+<span class="font-display text-4xl text-on-surface uppercase opacity-80" style="">Ticket Médio</span>
+<span class="text-primary material-symbols-outlined" style="">circle</span>
+<!-- Duplicate for infinite -->
+<span class="font-display text-4xl text-on-surface uppercase opacity-80" style="">Desenvolver</span>
+<span class="text-primary material-symbols-outlined" style="">circle</span>
+<span class="font-display text-4xl text-on-surface uppercase opacity-80" style="">Direcionar</span>
+<span class="text-primary material-symbols-outlined" style="">circle</span>
+<span class="font-display text-4xl text-on-surface uppercase opacity-80" style="">Resultado</span>
+<span class="text-primary material-symbols-outlined" style="">circle</span>
+<span class="font-display text-4xl text-on-surface uppercase opacity-80" style="">Certo</span>
+<span class="text-primary material-symbols-outlined" style="">circle</span>
+</div>
+</div>
+<!-- DDRC Method -->
+<section class="py-32 bg-background relative" id="ddrc">
+<div class="container mx-auto px-6">
+<div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+<div class="max-w-2xl">
+<span class="font-label text-on-surface-variant uppercase text-xs mb-4 block tracking-widest" style="">O Ecossistema</span>
+<h2 class="font-display text-6xl md:text-8xl uppercase leading-none" style="">Arquitetura de <br><span class="text-primary" style="">Alta Performance</span></h2>
+</div>
+<p class="font-label text-on-surface-variant text-sm md:text-right max-w-xs uppercase leading-relaxed" style="">"<b>Desenvolver </b>e <b>direcionar </b>pessoas para alcançar o <b>resultado </b>fazendo o que é <b>certo</b>"</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-surface-container-high">
+<!-- Pillar D -->
+<div class="bg-background p-12 hover:bg-surface-container-lowest transition-colors group">
+<span class="font-display text-9xl text-primary opacity-20 group-hover:opacity-100 transition-opacity block mb-8" style="">D</span>
+<h3 class="font-display text-3xl uppercase mb-6" style="">Desenvolver</h3>
+<p class="text-on-surface-variant mb-8 leading-relaxed" style=""><p data-pm-slice="0 0 []" class="" style="">Plano de carreira, feedbacks estruturados, 1:1s com propósito e gestão real de talentos. Seu time precisa crescer dentro da sua agência, ou vai crescer na concorrência.</p></p>
+<blockquote class="font-editorial italic text-lg text-on-surface border-l border-primary pl-4" style="">
+                        'Dono de agência não é terapeuta. Mas quem não desenvolve pessoas, refaz tudo sozinho para sempre.'</blockquote>
+</div>
+<!-- Pillar D2 -->
+<div class="bg-background p-12 hover:bg-surface-container-lowest transition-colors group">
+<span class="font-display text-9xl text-primary opacity-20 group-hover:opacity-100 transition-opacity block mb-8" style="">D</span>
+<h3 class="font-display text-3xl uppercase mb-6" style="">Direcionar</h3>
+<p class="text-on-surface-variant mb-8 leading-relaxed" style="">
+                        Delegação com sistema, processualização de entregas e cadência operacional com Weeklys e Dailys. Sua operação precisa funcionar sem você no centro de cada decisão.
+                    </p>
+<blockquote class="font-editorial italic text-lg text-on-surface border-l border-primary pl-4" style="">'Delegar sem processo é só distribuir confusão. Direcionar é diferente.'</blockquote>
+</div>
+<!-- Pillar R -->
+<div class="bg-background p-12 hover:bg-surface-container-lowest transition-colors group">
+<span class="font-display text-9xl text-primary opacity-20 group-hover:opacity-100 transition-opacity block mb-8" style="">R</span>
+<h3 class="font-display text-3xl uppercase mb-6" style="">Resultado</h3>
+<p class="text-on-surface-variant mb-8 leading-relaxed" style="">
+                        Churn é sintoma, não causa. Olhar só pra ele é como otimizar uma campanha pelo CPL, você não sabe onde está o vazamento. Aqui você aprende todos os indicadores reais do operacional.
+                    </p>
+<blockquote class="font-editorial italic text-lg text-on-surface border-l border-primary pl-4" style="">
+                        'Quem só mede churn descobre o problema quando o cliente já foi embora.'
+                    </blockquote>
+</div>
+<!-- Pillar C -->
+<div class="bg-background p-12 hover:bg-surface-container-lowest transition-colors group">
+<span class="font-display text-9xl text-primary opacity-20 group-hover:opacity-100 transition-opacity block mb-8" style="">C</span>
+<h3 class="font-display text-3xl uppercase mb-6" style="">Certo</h3>
+<p class="text-on-surface-variant mb-8 leading-relaxed" style="">
+                        De nada adianta processo e métrica se a cultura é frágil. Uma cultura sólida é o que faz seu colaborador querer estar ali&nbsp; e entregar além do esperado mesmo quando você não está olhando.
+                    </p>
+<blockquote class="font-editorial italic text-lg text-on-surface border-l border-primary pl-4" style="">
+                        'Você pode ter o melhor processo do mundo. Se a cultura for ruim, ninguém vai seguir.'</blockquote>
+</div>
+</div>
+</div>
+</section>
+<!-- Pain Cards (Bento) -->
+<section class="py-32 bg-surface-container-lowest">
+<div class="container mx-auto px-6">
+<h2 class="font-display text-5xl uppercase mb-16 text-center" style="">Sinais de que sua <span class="text-primary" style="">operação está morrendo</span></h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-10 border border-surface-container-high flex flex-col justify-between h-80 group hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary" style="">notification_important</span>
+<div>
+<h4 class="font-display text-2xl uppercase mb-4" style="">Urgência Constante</h4>
+<p class="text-on-surface-variant font-label text-sm uppercase" style="">Acorda respondendo mensagem de cliente insatisfeito todos os dias.</p>
+</div>
+</div>
+<div class="p-10 border border-surface-container-high flex flex-col justify-between h-80 bg-surface-container-low md:col-span-2 group hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary" style="">trending_down</span>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div class="max-w-md">
+<h4 class="font-display text-4xl uppercase mb-4" style="">Vazamento de Receita</h4>
+<p class="text-on-surface-variant font-label text-sm uppercase" style="">Churn alto e ticket médio travado. Você vende muito, mas o lucro não aparece no caixa.</p>
+</div>
+<span class="text-primary font-display text-8xl leading-none opacity-20" style="">LTV</span>
+</div>
+</div>
+<div class="p-10 border border-surface-container-high flex flex-col justify-between h-80 md:col-span-2 group hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary" style="">groups_3</span>
+<div class="flex justify-between items-end">
+<div>
+<h4 class="font-display text-4xl uppercase mb-4" style="">Time Sobrecarregado</h4>
+<p class="text-on-surface-variant font-label text-sm uppercase" style="">Ninguém sabe quem é responsável pelo quê. O caos é a única constante.</p>
+</div>
+<span class="material-symbols-outlined text-9xl text-surface-container-high" style="">psychology_alt</span>
+</div>
+</div>
+<div class="p-10 border border-surface-container-high flex flex-col justify-between h-80 group hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary" style="">timer_off</span>
+<div>
+<h4 class="font-display text-2xl uppercase mb-4" style="">Gargalo no Fundador</h4>
+<p class="text-on-surface-variant font-label text-sm uppercase" style="">Se você parar de trabalhar por 3 dias, a agência simplesmente trava.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About João -->
+<section class="py-40 bg-background overflow-hidden" id="about">
+<div class="container mx-auto px-6">
+<div class="flex flex-col lg:flex-row gap-20 items-center">
+<div class="w-full lg:w-1/2 relative">
+<div class="aspect-[4/5] relative overflow-hidden">
+<img alt="João Emílio" class="w-full h-full object-cover image-editorial-filter" data-alt="sharp professional portrait of a business consultant, dark grey background, monochromatic tones, architectural shadow lighting, high-end editorial feel" src="https://ik.imagekit.io/otje6jd5l/Design%20sem%20nome%20-%202026-03-27T022908.537.png" style="">
+</div>
+<div class="absolute -bottom-10 -right-10 bg-primary text-background p-10 hidden md:block">
+<span class="font-display text-6xl block leading-none" style="">200+</span>
+<span class="font-label uppercase text-xs tracking-widest font-bold" style="">Empresas Estruturadas</span>
+</div>
+</div>
+<div class="w-full lg:w-1/2">
+<span class="font-label text-primary uppercase text-xs tracking-widest mb-6 block" style="">The Specialist</span>
+<h2 class="font-display text-7xl uppercase mb-12 leading-tight" style="">João Emílio</h2>
+<div class="space-y-12">
+<div class="group">
+<span class="font-label text-primary text-sm mb-2 block tracking-widest" style="">WIZARD BY PEARSON</span>
+<p class="text-2xl text-on-surface leading-relaxed" style="">
+                                Liderou operações complexas para uma das maiores redes de ensino do mundo, otimizando fluxos de escala nacional.
+                            </p>
+</div>
+<div class="group">
+<span class="font-label text-primary text-sm mb-2 block tracking-widest" style="">CONSULTORIA ESTRATÉGICA</span>
+<p class="text-2xl text-on-surface leading-relaxed" style="">
+                                Gerou mais de R$ 100k/mês em economia operacional para agências de performance através do Método DDRC.
+                            </p>
+</div>
+<div class="group">
+<span class="font-label text-primary text-sm mb-2 block tracking-widest" style="">EDUCAÇÃO</span>
+<p class="text-2xl text-on-surface leading-relaxed" style="">
+                                Mentor de operações para centenas de donos de agência que buscavam liberdade geográfica e financeira.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Social Proof -->
+<section class="py-24 border-y border-surface-container-high bg-surface-container-lowest">
+<div class="container mx-auto px-6">
+<p class="font-label text-center text-on-surface-variant text-xs uppercase tracking-widest mb-16" style="">Marcas que confiam na nossa inteligência</p>
+<div class="flex flex-wrap justify-center items-center gap-16 md:gap-32 opacity-40 grayscale hover:grayscale-0 transition-all">
+<span class="font-display text-4xl md:text-5xl" style="">WIZARD</span>
+<span class="font-display text-4xl md:text-5xl" style="">DIGITAL GAMBIT</span>
+<span class="font-display text-4xl md:text-5xl" style="">THUNDER LAB</span>
+<span class="font-display text-4xl md:text-5xl" style="">AGENCY FLOW</span>
+</div>
+</div>
+</section>
+<!-- CTA Final -->
+<section class="relative py-48 bg-background flex items-center justify-center text-center overflow-hidden">
+<div class="absolute inset-0 opacity-20">
+<img alt="Final CTA Background" class="w-full h-full object-cover" data-alt="ultra-modern office interior at night, minimal furniture, cinematic lighting, deep shadows, professional and sophisticated atmosphere" src="https://ik.imagekit.io/otje6jd5l/Design%20sem%20nome%20-%202026-03-27T022232.102.png" style="">
+</div>
+<div class="container mx-auto px-6 relative z-10">
+<div class="max-w-4xl mx-auto">
+<h2 class="font-display text-6xl md:text-8xl uppercase leading-none mb-12" style="">
+                    A operação que você sempre quis, com o sistema que você <span class="text-primary italic font-editorial lowercase tracking-normal" style="">nunca teve.</span>
+</h2>
+<div class="flex flex-col md:flex-row gap-6 justify-center">
+<button class="bg-primary text-background px-12 py-6 font-label font-bold uppercase tracking-widest text-xl hover:scale-105 transition-transform" style="">
+                        Falar com o João agora
+                    </button>
+<button class="border border-on-surface text-on-surface px-12 py-6 font-label font-bold uppercase tracking-widest text-xl hover:bg-on-surface hover:text-background transition-all" style="">
+                        Agendar Diagnóstico
+                    </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-[#080808] w-full py-12 px-6 border-t border-[#2a2a2a]">
+<div class="container mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="text-[#f5f5f3] font-bold font-display text-3xl" style="">JE.</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="text-[#888888] font-label text-[10px] uppercase tracking-widest hover:text-[#c8ff00] transition-opacity" href="#" style="">Privacy Policy</a>
+<a class="text-[#888888] font-label text-[10px] uppercase tracking-widest hover:text-[#c8ff00] transition-opacity" href="#" style="">Terms of Service</a>
+<a class="text-[#888888] font-label text-[10px] uppercase tracking-widest hover:text-[#c8ff00] transition-opacity" href="#" style="">LinkedIn</a>
+<a class="text-[#888888] font-label text-[10px] uppercase tracking-widest hover:text-[#c8ff00] transition-opacity" href="#" style="">Instagram</a>
+</div>
+<p class="text-[#888888] font-label text-[10px] uppercase tracking-widest opacity-80" style="">
+                © 2024 João Emílio. Operational Intelligence.
+            </p>
+</div>
+</footer>
+<script>
+        const cursor = document.getElementById('cursor');
+        const cursorRing = document.getElementById('cursor-ring');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+            cursorRing.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+        });
+
+        document.addEventListener('mousedown', () => {
+            cursorRing.style.transform += ' scale(0.8)';
+        });
+
+        document.addEventListener('mouseup', () => {
+            cursorRing.style.transform = cursorRing.style.transform.replace(' scale(0.8)', '');
+        });
+
+        // Hover effect for links/buttons
+        const interactiveElements = document.querySelectorAll('button, a');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorRing.style.borderColor = 'white';
+                cursorRing.style.width = '60px';
+                cursorRing.style.height = '60px';
+                cursorRing.style.marginTop = '-26px';
+                cursorRing.style.marginLeft = '-26px';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorRing.style.borderColor = '#c8ff00';
+                cursorRing.style.width = '40px';
+                cursorRing.style.height = '40px';
+                cursorRing.style.marginTop = '-16px';
+                cursorRing.style.marginLeft = '-16px';
+            });
+        });
+    </script>
+</body></html>
